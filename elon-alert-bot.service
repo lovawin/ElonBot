@@ -1,0 +1,19 @@
+[Unit]
+Description=Elon Musk X Post Alert Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+WorkingDirectory=/home/YOUR_USERNAME/elon-bot
+ExecStart=/usr/bin/python3 /home/YOUR_USERNAME/elon-bot/elon_alert_bot.py
+Restart=always
+RestartSec=10
+Environment=TELEGRAM_BOT_TOKEN=YOUR_BOT_TOKEN_HERE
+Environment=TELEGRAM_CHAT_ID=YOUR_CHAT_ID_HERE
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
